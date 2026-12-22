@@ -16,9 +16,34 @@ anyhow = "1.0.105"
 eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
 mupdf = "0.8.0"
 regex = "1.13.2"
+
+# Linux talks to the desktop's file dialog through the portal; Windows and macOS use their own dialogs.
+[target.'cfg(target_os = "linux")'.dependencies]
 rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+rfd = "0.18.0"
 
 [profile.release]
 opt-level = 3
 lto = "thin"
 strip = true
+
+# One-click installers (AppImage/.deb, Windows setup .exe, macOS .dmg), built by cargo-packager in CI.
+[package.metadata.packager]
+product-name = "Drag-y"
+identifier = "io.github.foundry-tx.drag-y"
+version = "0.1.0"
+description = "Pull one chapter out of a PDF or EPUB as its own PDF"
+long-description = "Drag-y opens a PDF or EPUB, finds its chapters and saves each one as its own PDF."
+authors = ["Drag-y contributors"]
+license-file = "LICENSE"
+category = "Utility"
+homepage = "https://github.com/foundry-tx/drag-y"
+icons = ["assets/icon.icns", "assets/icon.ico", "assets/icon-1024.png"]
+out-dir = "dist"
+binaries-dir = "target/release"
+binaries = [{ path = "drag-y", main = true }]
+
+[package.metadata.packager.deb]
+depends = ["xdg-desktop-portal"]

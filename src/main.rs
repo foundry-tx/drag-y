@@ -319,13 +319,22 @@ fn tag(ui: &mut egui::Ui, text: &str, color: Color32) {
     ui.painter().galley(pos2(rect.left() + 11.0, rect.center().y - galley.size().y / 2.0 - 1.0), galley, color);
 }
 
+/// The folder where the app keeps its small settings, per operating system.
+fn config_dir() -> PathBuf {
+    let var = |name: &str| std::env::var_os(name).map(PathBuf::from);
+    let base = if cfg!(target_os = "windows") {
+        var("APPDATA")
+    } else if cfg!(target_os = "macos") {
+        var("HOME").map(|h| h.join("Library").join("Application Support"))
+    } else {
+        var("XDG_CONFIG_HOME").or_else(|| var("HOME").map(|h| h.join(".config")))
+    };
+    base.unwrap_or_else(std::env::temp_dir).join("drag-y")
+}
+
 /// Marker file: exists once the guide has been shown.
 fn guide_flag() -> PathBuf {
-    let base = std::env::var_os("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
-        .unwrap_or_else(std::env::temp_dir);
-    base.join("drag-y").join("guide-seen")
+    config_dir().join("guide-seen")
 }
 
 fn pluralize(n: usize, one: &str, many: &str) -> String {
@@ -334,9 +343,10 @@ fn pluralize(n: usize, one: &str, many: &str) -> String {
 
 /// `/home/me/Books/x` -> `~/Books/x`
 fn pretty_path(path: &Path) -> String {
-    if let Some(home) = std::env::var_os("HOME") {
+    let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"));
+    if let Some(home) = home {
         if let Ok(rest) = path.strip_prefix(&home) {
-            return format!("~/{}", rest.display());
+            return format!("~{}{}", std::path::MAIN_SEPARATOR, rest.display());
         }
     }
     path.display().to_string()

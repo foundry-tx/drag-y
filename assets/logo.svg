@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="116" fill="#13285E"/>
+  <rect x="0" y="256" width="512" height="256" rx="0" fill="#0F2150" clip-path="inset(0)" opacity="0"/>
+  <!-- the book, seen from the side: a block of pages -->
+  <rect x="92" y="108" width="236" height="304" rx="26" fill="#244A9E"/>
+  <rect x="92" y="108" width="40" height="304" rx="20" fill="#16306F"/>
+  <rect x="120" y="132" width="176" height="14" rx="7" fill="#3E6BCB"/>
+  <rect x="120" y="164" width="176" height="14" rx="7" fill="#3E6BCB"/>
+  <rect x="120" y="196" width="140" height="14" rx="7" fill="#3E6BCB"/>
+  <!-- one chapter pulled out of it -->
+  <g transform="translate(0,0)">
+    <rect x="214" y="150" width="206" height="276" rx="24" fill="#050C22" opacity="0.35" transform="translate(10,12)"/>
+    <rect x="214" y="150" width="206" height="276" rx="24" fill="#EAF1FF"/>
+    <rect x="248" y="206" width="138" height="16" rx="8" fill="#2F5BD0"/>
+    <rect x="248" y="244" width="138" height="12" rx="6" fill="#A9BEE8"/>
+    <rect x="248" y="272" width="138" height="12" rx="6" fill="#A9BEE8"/>
+    <rect x="248" y="300" width="96" height="12" rx="6" fill="#A9BEE8"/>
+    <!-- bookmark ribbon -->
+    <path d="M356 150 h40 v78 l-20 -16 l-20 16 z" fill="#4C8DFF"/>
+  </g>
+</svg>

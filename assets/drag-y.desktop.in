@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Drag-y
+GenericName=Book chapter splitter
+Comment=Pull a chapter out of a PDF or EPUB as its own PDF
+Exec=@BIN@ %f
+Icon=drag-y
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/pdf;application/epub+zip;
+StartupWMClass=drag-y
+StartupNotify=true

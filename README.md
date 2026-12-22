@@ -46,7 +46,6 @@ Notes
 - `Document::convert_to_pdf` in the `mupdf` crate (0.8) corrupts memory intermittently, so EPUB conversion
   goes through MuPDF's document writer instead (see `write_pdf` in `src/engine/epub.rs`).
 
-Fonts: headlines use Instrument Serif, embedded from `assets/fonts/`; Instrument Serif, Inter and Caveat (all SIL OFL 1.1) draw the rest.
 The app starts in dark mode; the round half-moon button switches theme. `CHAPTER_SPLITTER_THEME=light` or `system` sets the starting theme.
 
 ## Code layout
@@ -54,3 +53,10 @@ The app starts in dark mode; the round half-moon button switches theme. `CHAPTER
 - `src/engine/epub.rs`: the EPUB engine (lays an EPUB out and renders it to a PDF for the PDF engine).
 - `src/engine/mod.rs`: shared model, chapter building, file names, saving.
 - `assets/logo.svg`: the logo; `icon.png`, `icon64.rgba`, `logo96.rgba` are rendered from it.
+
+## License
+
+Drag-y is free software under the **GNU Affero General Public License v3.0 or later**: see [`LICENSE`](LICENSE).
+The AGPL comes from the PDF engine, MuPDF, which Drag-y builds in. Fonts, libraries and everything else it
+uses, with their licenses, are listed in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md).
+The fonts (Instrument Serif, Inter, Caveat) are under the SIL Open Font License 1.1: [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).

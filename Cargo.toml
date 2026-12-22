@@ -1,6 +1,10 @@
 [package]
 name = "chapter-splitter"
 version = "0.1.0"
+description = "Pull one chapter out of a PDF or EPUB as its own PDF"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/foundry-tx/drag-y"
+readme = "README.md"
 edition = "2024"
 
 [[bin]]

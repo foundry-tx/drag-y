@@ -320,7 +320,7 @@ dependencies = [
 
 [[package]]
 name = "chapter-splitter"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "android-activity",
  "android_logger",

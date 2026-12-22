@@ -1,6 +1,6 @@
 [package]
 name = "chapter-splitter"
-version = "0.1.0"
+version = "0.1.1"
 description = "Pull one chapter out of a PDF or EPUB as its own PDF"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/foundry-tx/drag-y"
@@ -49,7 +49,7 @@ strip = true
 [package.metadata.packager]
 product-name = "Drag-y"
 identifier = "io.github.foundry-tx.drag-y"
-version = "0.1.0"
+version = "0.1.1"
 description = "Pull one chapter out of a PDF or EPUB as its own PDF"
 long-description = "Drag-y opens a PDF or EPUB, finds its chapters and saves each one as its own PDF."
 authors = ["Drag-y contributors"]

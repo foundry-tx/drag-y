@@ -21,7 +21,24 @@
 - Edit titles and page ranges in the list. **Download** on a card saves just that chapter; **Download N chapters** (always visible at the bottom) saves everything included.
 - Files are saved as `01 - Title.pdf`, `02 - Title.pdf`, … in a folder next to the book (changeable).
 
-## Install (Linux, no sudo)
+## Download
+
+Get the installer for your computer from the [latest release](https://github.com/foundry-tx/drag-y/releases/latest):
+
+| System | File | How to install |
+| --- | --- | --- |
+| Windows | `Drag-y_<version>_x64-setup.exe` | Double-click it. |
+| macOS (Apple silicon) | `Drag-y_<version>_aarch64.dmg` | Open it and drag Drag-y into Applications. |
+| Linux, any distro | `Drag-y-<version>-x86_64.AppImage` | Make it executable (`chmod +x`) and double-click it. |
+| Linux, Debian / Ubuntu | `drag-y_<version>_amd64.deb` | Double-click it, or `sudo apt install ./drag-y_*.deb`. |
+
+The installers are not code-signed yet, so the first launch shows a warning:
+- **Windows:** SmartScreen says "Windows protected your PC". Click **More info**, then **Run anyway**.
+- **macOS:** it says the app can't be checked. Right-click Drag-y, choose **Open**, then **Open** again.
+
+Not available yet: Android, and Macs with an Intel chip (build it from source below).
+
+## Build and install from source (Linux, no sudo)
 
 ```bash
 ./install.sh                     # app menu entry

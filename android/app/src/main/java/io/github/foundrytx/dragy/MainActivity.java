@@ -9,7 +9,7 @@ import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
 import android.util.Log;
 
-import androidx.games.activity.GameActivity;
+import com.google.androidgamesdk.GameActivity;
 
 import java.io.File;
 import java.io.IOException;

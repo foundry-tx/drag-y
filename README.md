@@ -27,7 +27,7 @@ Get the installer for your computer from the [latest release](https://github.com
 
 | System | File | How to install |
 | --- | --- | --- |
-| Windows | `Drag-y_<version>_x64-setup.exe` | Double-click it. |
+| Windows | `drag-y_<version>_x64-setup.exe` | Double-click it. |
 | macOS (Apple silicon) | `Drag-y_<version>_aarch64.dmg` | Open it and drag Drag-y into Applications. |
 | Linux, any distro | `Drag-y-<version>-x86_64.AppImage` | Make it executable (`chmod +x`) and double-click it. |
 | Linux, Debian / Ubuntu | `drag-y_<version>_amd64.deb` | Double-click it, or `sudo apt install ./drag-y_*.deb`. |

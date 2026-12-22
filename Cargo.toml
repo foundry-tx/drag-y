@@ -7,21 +7,37 @@ repository = "https://github.com/foundry-tx/drag-y"
 readme = "README.md"
 edition = "2024"
 
+[lib]
+# rlib for the desktop binary and the tests; cdylib is what Android loads (libchapter_splitter.so).
+crate-type = ["rlib", "cdylib"]
+
 [[bin]]
 name = "drag-y"
 path = "src/main.rs"
 
 [dependencies]
 anyhow = "1.0.105"
+regex = "1.13.2"
+
+# Desktop
+[target.'cfg(not(target_os = "android"))'.dependencies]
 eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
 mupdf = "0.8.0"
-regex = "1.13.2"
+
+# Android: GameActivity backend (soft keyboard support). MuPDF without tesseract (OCR), which would need libstdc++.
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "android-game-activity"] }
+mupdf = { version = "0.8.0", default-features = false, features = ["js", "xps", "svg", "cbz", "img", "html", "epub", "system-fonts", "brotli", "docx-output", "base14-fonts"] }
+android-activity = { version = "0.6", features = ["game-activity"] }
+jni = "0.21"
+log = "0.4"
+android_logger = "0.14"
 
 # Linux talks to the desktop's file dialog through the portal; Windows and macOS use their own dialogs.
 [target.'cfg(target_os = "linux")'.dependencies]
 rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
 
-[target.'cfg(not(target_os = "linux"))'.dependencies]
+[target.'cfg(not(any(target_os = "linux", target_os = "android")))'.dependencies]
 rfd = "0.18.0"
 
 [profile.release]

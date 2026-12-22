@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The Rust library (libchapter_splitter.so + libc++_shared.so) is built by cargo-ndk into src/main/jniLibs
+// before Gradle runs (see .github/workflows/build.yml). Gradle only adds the Java activity and packs the APK.
+android {
+    namespace 'io.github.foundrytx.dragy'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.foundrytx.dragy'
+        minSdk 26
+        // 34, not 35: from 35 on Android draws apps edge to edge (under the status bar), which the UI does not handle yet
+        targetSdk 34
+        versionCode (project.findProperty('appVersionCode') ?: '1').toInteger()
+        versionName project.findProperty('appVersion') ?: '0.0.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    signingConfigs {
+        // A debug key, committed on purpose: every build is signed the same way, so a new APK installs over
+        // the old one. It is public, so this is NOT a release signature (see the README).
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Do NOT enable prefab: android-activity brings its own native glue (see its README).
+    implementation 'androidx.games:games-activity:4.4.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.15.0'
+}

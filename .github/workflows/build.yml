@@ -15,7 +15,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-22.04
-            formats: appimage,deb
+            formats: deb
             name: linux
           - os: windows-latest
             formats: nsis
@@ -47,6 +47,10 @@ jobs:
 
       - name: Package
         run: cargo packager --release --formats ${{ matrix.formats }}
+
+      - name: Build AppImage (Linux)
+        if: runner.os == 'Linux'
+        run: bash packaging/appimage.sh
 
       - name: List results
         shell: bash

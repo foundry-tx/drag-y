@@ -163,9 +163,12 @@ fn opening_the_same_epub_twice_keeps_the_second_copy_alive() {
     let first = load(&fixture("book.epub"), &work).unwrap();
     let second = load(&fixture("book.epub"), &work).unwrap();
     assert_ne!(first.pdf_path, second.pdf_path);
+    // EPUB pages are laid out with the fonts of the machine, so the count differs between systems
+    let pages = first.page_count;
     drop(first); // the app drops the old book after the new one loads
     assert!(second.pdf_path.exists());
-    assert_eq!(second.page_count, 20);
+    assert_eq!(second.page_count, pages);
+    assert!(pages > 0);
 }
 
 #[test]
